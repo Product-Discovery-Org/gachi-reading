@@ -1,0 +1,24 @@
+:root {
+  --canvas: #f8f6ee;
+  --surface: #fffdf7;
+  --ink: #23291f;
+  --muted: #535b4e;
+  --line: #deded1;
+  --control-line: #7b8777;
+  --accent: #33523c;
+  --on-accent: #fffdf7;
+  --hover: #243d2b;
+  --focus: #3f6949;
+  --error: #9b2942;
+  --tint: #e8eee1;
+  --tint-ink: #294632;
+  --type-heading: "AppleMyungjo", "Noto Serif KR", "Malgun Gothic", Georgia, serif;
+  --type-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --heading-size: clamp(2.35rem, 5.15vw, 4.7rem);
+  --space-unit: .5rem;
+  --row-space: .9rem;
+  --radius: 1.125rem;
+  --field-radius: .55rem;
+  --control-height: 2.75rem;
+  --ochre: #654a28;
+}
