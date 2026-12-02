@@ -6,6 +6,7 @@
   <meta name="description" content="읽던 책을 가져가는 국내 독서모임 일정. 이번 주말 모임과 감상 나눔 여부를 확인하고 원문에서 신청하세요.">
   <title>같이읽기 — 책을 가져가는 독서모임 일정</title>
   <link rel="canonical" href="https://gachi-reading-calendar.vercel.app/">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <!-- structured-events -->
   <script id="initial-catalog" type="application/json">{}</script>
@@ -40,18 +41,15 @@
         <h2 id="schedule-title">모임 일정</h2>
         <p id="updated" class="updated" hidden>마지막 업데이트 <time></time></p>
       </div>
+      <nav class="period-nav" aria-label="일정 기간">
+        <a class="period-link" href="?period=upcoming#schedule" data-period="upcoming" aria-current="page">다가오는 일정</a>
+        <a class="period-link" href="?period=weekend#schedule" data-period="weekend">이번 주말</a>
+        <a class="period-link" href="?period=past#schedule" data-period="past">지난 일정</a>
+      </nav>
       <form class="filters" id="filters" role="search" aria-label="모임 일정 검색" hidden>
         <label class="search">
           <span>검색</span>
           <input id="query" type="search" placeholder="모임, 동네, 장소" autocomplete="off">
-        </label>
-        <label>
-          <span>기간</span>
-          <select id="period">
-            <option value="upcoming">다가오는 일정</option>
-            <option value="weekend">이번 주말</option>
-            <option value="past">지난 일정</option>
-          </select>
         </label>
         <label>
           <span>지역</span>

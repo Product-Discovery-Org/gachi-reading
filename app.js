@@ -9,7 +9,9 @@ const initial = JSON.parse($("#initial-catalog").textContent);
 let catalog = isCatalog(initial) ? initial : globalThis.READING_CALENDAR;
 const filters = $("#filters");
 const query = $("#query");
-const period = $("#period");
+const periodNav = $(".period-nav");
+const periodLinks = [...periodNav.querySelectorAll("[data-period]")];
+let period = readPeriod(new URLSearchParams(location.search).get("period"));
 const region = $("#region");
 const format = $("#format");
 const results = $("#results");
@@ -20,9 +22,13 @@ const more = $("#more");
 let limit = PAGE_SIZE;
 
 function render() {
+  for (const link of periodLinks) {
+    if (link.dataset.period === period) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   const now = Date.now();
   const terms = query.value.normalize("NFKC").toLocaleLowerCase("ko").trim().split(/\s+/).filter(Boolean);
-  const selected = selectPeriod(catalog.events, period.value, now).filter((event) => {
+  const selected = selectPeriod(catalog.events, period, now).filter((event) => {
     if (region.value && event.region !== region.value) return false;
     if (format.value && event.format !== format.value) return false;
     const searchable = [event.title, event.organizer, event.region, event.district, event.venue,
@@ -33,10 +39,10 @@ function render() {
   results.innerHTML = visible.map((event) => renderCard(event, now)).join("");
   count.textContent = resultCount(selected.length, visible.length);
   const hasFilters = Boolean(terms.length || region.value || format.value);
-  reset.hidden = !hasFilters && period.value === "upcoming";
+  reset.hidden = !hasFilters && period === "upcoming";
   more.hidden = visible.length >= selected.length;
   empty.hidden = selected.length !== 0;
-  empty.textContent = emptyMessage(period.value, hasFilters);
+  empty.textContent = emptyMessage(period, hasFilters);
 }
 
 function refreshView() {
@@ -69,24 +75,40 @@ async function loadLatest() {
   }
 }
 
-function updatePeriodUrl() {
+function updatePeriodUrl({ push = false } = {}) {
   if (location.protocol === "file:") return;
   const url = new URL(location.href);
-  if (period.value === "upcoming") url.searchParams.delete("period");
-  else url.searchParams.set("period", period.value);
-  history.replaceState(null, "", url);
+  if (period === "upcoming") url.searchParams.delete("period");
+  else url.searchParams.set("period", period);
+  if (push) {
+    url.hash = "schedule";
+    history.pushState(null, "", url);
+  } else {
+    history.replaceState(null, "", url);
+  }
 }
 
 function start() {
-  period.value = readPeriod(new URLSearchParams(location.search).get("period"));
   const refilter = () => { limit = PAGE_SIZE; render(); };
   filters.addEventListener("submit", (event) => { event.preventDefault(); refilter(); });
   query.addEventListener("input", refilter);
-  period.addEventListener("change", () => { updatePeriodUrl(); refilter(); });
+  periodNav.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-period]");
+    if (!link || filters.hidden || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (period === link.dataset.period) return;
+    period = link.dataset.period;
+    updatePeriodUrl({ push: true });
+    refilter();
+  });
+  window.addEventListener("popstate", () => {
+    period = readPeriod(new URLSearchParams(location.search).get("period"));
+    if (!filters.hidden) refilter();
+  });
   for (const input of [region, format]) input.addEventListener("change", refilter);
   reset.addEventListener("click", () => {
     filters.reset();
-    period.value = "upcoming";
+    period = "upcoming";
     updatePeriodUrl();
     refilter();
     query.focus();

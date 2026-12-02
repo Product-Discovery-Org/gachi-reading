@@ -61,8 +61,11 @@ export function renderPage(catalog, period, now, isLive) {
     ['class="updated" hidden>마지막 업데이트 <time></time>',
       `class="updated">마지막 업데이트 <time datetime="${stamp}">${updateLabel(catalog.collectedAt)}</time>`],
     ["일정을 불러오는 중이에요.", resultCount(selected.length, visible.length)],
-    [`value="${period}"`, `value="${period}" selected`],
   ]);
+  if (period !== "upcoming") {
+    fragments.set('data-period="upcoming" aria-current="page"', 'data-period="upcoming"');
+    fragments.set(`data-period="${period}"`, `data-period="${period}" aria-current="page"`);
+  }
   if (!visible.length) {
     fragments.set('class="empty" hidden><!-- empty -->', 'class="empty">' + emptyMessage(period, false));
   }

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p dist/assets && cp app.js calendar.js events.js styles.css dist/ && cp assets/reading-table.jpg dist/assets/",
+  "buildCommand": "mkdir -p dist/assets && cp app.js calendar.js events.js tokens.css styles.css dist/ && cp assets/reading-table.jpg dist/assets/",
   "outputDirectory": "dist",
   "functions": {
     "api/schedule.mjs": { "includeFiles": "index.html" }
