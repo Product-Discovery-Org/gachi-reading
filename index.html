@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="각자 고른 책을 가져가 함께 읽는 국내 침묵·자유 독서모임 일정. 날짜, 지역, 대화 방식으로 모임을 찾으세요.">
+  <title>같이읽기 — 침묵·자유 독서모임 일정</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="events.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="shell nav">
+      <a class="brand" href="./" aria-label="같이읽기 홈"><span class="book-mark" aria-hidden="true"></span>같이읽기</a>
+      <nav aria-label="주 메뉴">
+        <a href="#schedule">모임 일정</a>
+        <a href="#sources">수집 출처</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">침묵·자유 독서모임 일정</p>
+        <h1 id="page-title">같은 공간에서,<br>각자의 책.</h1>
+        <p class="intro-copy">읽던 책 한 권이면 돼요. 같은 공간에서 각자 책을 읽는 모임을 찾아보세요.</p>
+        <a class="primary" href="#schedule">모임 찾기</a>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/reading-table.jpg" alt="오후 햇빛이 비치는 나무 테이블 위에 펼쳐진 책과 커피" width="1380" height="837" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="schedule" class="schedule" aria-labelledby="schedule-title">
+      <div class="section-head">
+        <h2 id="schedule-title">모임 일정</h2>
+        <p id="updated" class="updated"></p>
+      </div>
+      <form class="filters" id="filters" role="search" aria-label="모임 일정 검색">
+        <label class="search">
+          <span>검색</span>
+          <input id="query" type="search" placeholder="모임, 동네, 장소" autocomplete="off">
+        </label>
+        <label>
+          <span>날짜</span>
+          <select id="period">
+            <option value="upcoming">다가오는 일정</option>
+            <option value="weekend">이번 주말</option>
+            <option value="past">지난 일정</option>
+          </select>
+        </label>
+        <label>
+          <span>지역</span>
+          <select id="region"><option value="">전체 지역</option></select>
+        </label>
+        <label>
+          <span>진행 방식</span>
+          <select id="format">
+            <option value="">모든 방식</option>
+            <option value="silent">침묵 독서</option>
+            <option value="optional">대화 선택</option>
+            <option value="discussion">감상 나눔 포함</option>
+          </select>
+        </label>
+      </form>
+      <div class="result-head">
+        <p id="result-count" role="status" aria-live="polite"></p>
+        <button id="reset" class="text-button" type="button" hidden>필터 초기화</button>
+      </div>
+      <div id="results" class="grid"></div>
+      <div id="empty" class="empty" hidden></div>
+      <div class="more"><button id="more" type="button" hidden>일정 더 보기</button></div>
+      <noscript><p class="empty">일정을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+
+  <footer id="sources">
+    <div class="shell source-section">
+      <div>
+        <h2>수집 출처</h2>
+        <p>공개 달력에서 수집하고, 확인한 개별 공고도 함께 담아요. 신청 가능 여부는 모임 원문에서 확인해 주세요.</p>
+        <ul class="source-links">
+          <li><a href="https://www.dokpamine.co.kr/meetings?view=month" target="_blank" rel="noopener noreferrer">독파민 달력</a></li>
+          <li><a href="https://read365.kr/" target="_blank" rel="noopener noreferrer">책 읽는 대한민국</a></li>
+        </ul>
+      </div>
+      <a class="brand" href="#page-title"><span class="book-mark" aria-hidden="true"></span>같이읽기</a>
+    </div>
+  </footer>
+  <template id="event-card">
+    <article class="card">
+      <div class="card-head">
+        <div class="date-block">
+          <span class="month"></span>
+          <span class="day"></span>
+        </div>
+        <div class="card-time">
+          <time></time>
+          <p class="where"></p>
+        </div>
+        <span class="format"></span>
+      </div>
+      <div class="card-body">
+        <h3></h3>
+        <p class="host"></p>
+        <p class="event-note"></p>
+      </div>
+      <div class="card-foot">
+        <div class="card-meta"><span class="status"></span><span class="price"></span></div>
+        <div class="source-actions">
+          <a class="backup" target="_blank" rel="noopener noreferrer" hidden>공지 사본</a>
+          <a class="source-button" target="_blank" rel="noopener noreferrer">원문 보기</a>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

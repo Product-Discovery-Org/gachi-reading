@@ -1,0 +1,53 @@
+name: Refresh reading calendar
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+      timezone: Asia/Seoul
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-reading-calendar
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out collector
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Collect and validate schedules
+        run: |
+          python3 -B collect.py --json-output "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/report.json"
+          {
+            echo '### 수집 결과'
+            echo '```json'
+            cat "$RUNNER_TEMP/report.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check out published schedule
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: catalog
+          path: .catalog-branch
+
+      - name: Publish validated schedule
+        working-directory: .catalog-branch
+        run: |
+          cp "$RUNNER_TEMP/snapshot.json" snapshot.json
+          git add snapshot.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh published reading schedules'
+          git push origin HEAD:catalog
