@@ -44,10 +44,10 @@ nav a:hover, .source-links a:hover { text-decoration: underline; }
   border-radius: 20px; border: 1px solid #e1e2d5; overflow: hidden; background: #f1f1e7;
 }
 .intro { padding: clamp(36px, 5vw, 67px); align-self: center; }
-.eyebrow { color: var(--green); font-size: 0.92rem; font-weight: 760; margin: 0 0 15px; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { font: 600 clamp(2.6rem, 5.1vw, 4.9rem)/1.07 var(--serif); letter-spacing: -0.07em; margin-bottom: 18px; }
-.intro-copy { max-width: 30ch; color: var(--muted); line-height: 1.65; margin-bottom: 24px; }
+.intro-copy { max-width: 31ch; color: var(--muted); line-height: 1.65; margin-bottom: 15px; }
+.schedule-summary { color: var(--green); font-size: 0.92rem; font-weight: 720; margin-bottom: 20px; }
 .primary { display: inline-flex; background: var(--green); color: #fff; text-decoration: none; border-radius: 9px; min-height: 44px; align-items: center; padding: 9px 18px; font-weight: 710; }
 .primary:hover { background: #243c29; }
 .hero-photo { position: relative; min-height: 100%; background: #645f41; }
@@ -112,6 +112,9 @@ footer { border-top: 1px solid var(--line); background: #f3f4ed; }
 .source-section p { color: var(--muted); max-width: 52ch; margin-bottom: 9px; }
 .source-links { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 0; list-style: none; font-size: 0.875rem; }
 .source-links a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.source-section .report { margin: 13px 0 0; font-size: 0.875rem; }
+.report a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
+.report span { display: inline-block; }
 
 @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {

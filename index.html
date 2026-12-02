@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="각자 고른 책을 가져가 함께 읽는 국내 침묵·자유 독서모임 일정. 날짜, 지역, 대화 방식으로 모임을 찾으세요.">
-  <title>같이읽기 — 침묵·자유 독서모임 일정</title>
+  <meta name="description" content="읽던 책을 가져가는 국내 독서모임 일정. 이번 주말 모임과 감상 나눔 여부를 확인하고 원문에서 신청하세요.">
+  <title>같이읽기 — 책을 가져가는 독서모임 일정</title>
+  <link rel="canonical" href="https://gachi-reading-calendar.vercel.app/">
   <link rel="stylesheet" href="styles.css">
+  <!-- structured-events -->
+  <script id="initial-catalog" type="application/json">{}</script>
+  <script src="calendar.js" defer></script>
   <script src="events.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -14,18 +18,17 @@
     <div class="shell nav">
       <a class="brand" href="./" aria-label="같이읽기 홈"><span class="book-mark" aria-hidden="true"></span>같이읽기</a>
       <nav aria-label="주 메뉴">
-        <a href="#schedule">모임 일정</a>
-        <a href="#sources">수집 출처</a>
+        <a href="./#schedule">전체 일정</a>
       </nav>
     </div>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="page-title">
       <div class="intro">
-        <p class="eyebrow">침묵·자유 독서모임 일정</p>
-        <h1 id="page-title">같은 공간에서,<br>각자의 책.</h1>
-        <p class="intro-copy">읽던 책 한 권이면 돼요. 같은 공간에서 각자 책을 읽는 모임을 찾아보세요.</p>
-        <a class="primary" href="#schedule">모임 찾기</a>
+        <h1 id="page-title">같이 읽는 시간,<br>각자의 책.</h1>
+        <p class="intro-copy">읽던 책을 가져가 조용히 읽어요. 감상 나눔 여부는 모임마다 달라요.</p>
+        <p id="schedule-summary" class="schedule-summary" hidden><!-- summary --></p>
+        <a class="primary" href="?period=weekend#schedule">이번 주말 모임 보기</a>
       </div>
       <div class="hero-photo">
         <img src="assets/reading-table.jpg" alt="오후 햇빛이 비치는 나무 테이블 위에 펼쳐진 책과 커피" width="1380" height="837" fetchpriority="high">
@@ -35,15 +38,15 @@
     <section id="schedule" class="schedule" aria-labelledby="schedule-title">
       <div class="section-head">
         <h2 id="schedule-title">모임 일정</h2>
-        <p id="updated" class="updated"></p>
+        <p id="updated" class="updated" hidden>마지막 업데이트 <time></time></p>
       </div>
-      <form class="filters" id="filters" role="search" aria-label="모임 일정 검색">
+      <form class="filters" id="filters" role="search" aria-label="모임 일정 검색" hidden>
         <label class="search">
           <span>검색</span>
           <input id="query" type="search" placeholder="모임, 동네, 장소" autocomplete="off">
         </label>
         <label>
-          <span>날짜</span>
+          <span>기간</span>
           <select id="period">
             <option value="upcoming">다가오는 일정</option>
             <option value="weekend">이번 주말</option>
@@ -59,19 +62,19 @@
           <select id="format">
             <option value="">모든 방식</option>
             <option value="silent">침묵 독서</option>
-            <option value="optional">대화 선택</option>
-            <option value="discussion">감상 나눔 포함</option>
+            <option value="optional">대화 선택 가능</option>
+            <option value="discussion">감상 나눔 있음</option>
           </select>
         </label>
       </form>
       <div class="result-head">
-        <p id="result-count" role="status" aria-live="polite"></p>
+        <p id="result-count" role="status" aria-live="polite">일정을 불러오는 중이에요.</p>
         <button id="reset" class="text-button" type="button" hidden>필터 초기화</button>
       </div>
-      <div id="results" class="grid"></div>
-      <div id="empty" class="empty" hidden></div>
+      <div id="results" class="grid"><!-- schedules --></div>
+      <div id="empty" class="empty" hidden><!-- empty --></div>
       <div class="more"><button id="more" type="button" hidden>일정 더 보기</button></div>
-      <noscript><p class="empty">일정을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+      <noscript><p>검색과 필터를 사용하려면 자바스크립트를 켜 주세요.</p></noscript>
     </section>
   </main>
 
@@ -84,36 +87,10 @@
           <li><a href="https://www.dokpamine.co.kr/meetings?view=month" target="_blank" rel="noopener noreferrer">독파민 달력</a></li>
           <li><a href="https://read365.kr/" target="_blank" rel="noopener noreferrer">책 읽는 대한민국</a></li>
         </ul>
+        <p class="report"><a href="https://github.com/Product-Discovery-Org/gachi-reading/issues/new">모임 제보·문의</a> <span>GitHub 로그인 후 공개로 남길 수 있어요.</span></p>
       </div>
       <a class="brand" href="#page-title"><span class="book-mark" aria-hidden="true"></span>같이읽기</a>
     </div>
   </footer>
-  <template id="event-card">
-    <article class="card">
-      <div class="card-head">
-        <div class="date-block">
-          <span class="month"></span>
-          <span class="day"></span>
-        </div>
-        <div class="card-time">
-          <time></time>
-          <p class="where"></p>
-        </div>
-        <span class="format"></span>
-      </div>
-      <div class="card-body">
-        <h3></h3>
-        <p class="host"></p>
-        <p class="event-note"></p>
-      </div>
-      <div class="card-foot">
-        <div class="card-meta"><span class="status"></span><span class="price"></span></div>
-        <div class="source-actions">
-          <a class="backup" target="_blank" rel="noopener noreferrer" hidden>공지 사본</a>
-          <a class="source-button" target="_blank" rel="noopener noreferrer">원문 보기</a>
-        </div>
-      </div>
-    </article>
-  </template>
 </body>
 </html>

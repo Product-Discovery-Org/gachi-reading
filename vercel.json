@@ -2,12 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p dist/assets && cp index.html app.js events.js styles.css dist/ && cp assets/reading-table.jpg dist/assets/",
+  "buildCommand": "mkdir -p dist/assets && cp app.js calendar.js events.js styles.css dist/ && cp assets/reading-table.jpg dist/assets/",
   "outputDirectory": "dist",
+  "functions": {
+    "api/schedule.mjs": { "includeFiles": "index.html" }
+  },
   "git": {
     "deploymentEnabled": { "catalog": false }
   },
   "rewrites": [
+    { "source": "/", "destination": "/api/schedule" },
+    { "source": "/index.html", "destination": "/api/schedule" },
     {
       "source": "/catalog.json",
       "destination": "https://raw.githubusercontent.com/Product-Discovery-Org/gachi-reading/refs/heads/catalog/snapshot.json"

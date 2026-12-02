@@ -1,6 +1,6 @@
 # 같이읽기
 
-각자 고른 책을 현장에서 읽는 국내 침묵·자유 독서모임을 날짜, 지역, 대화 방식으로 찾는다. 신청은 각 모임의 원문에서 진행한다. [같이읽기 열기](https://gachi-reading-calendar.vercel.app)
+읽던 책을 가져가는 국내 독서모임을 기간, 지역, 진행 방식으로 찾는다. 신청은 각 모임 원문에서 진행한다. [같이읽기 열기](https://gachi-reading-calendar.vercel.app)
 
 ## 로컬에서 열기
 
@@ -12,7 +12,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 ## 일정 갱신
 
-[GitHub Actions](https://github.com/Product-Discovery-Org/gachi-reading/actions/workflows/refresh-calendar.yml)가 매일 오전 9시 17분(한국 시간)에 수집을 시작하도록 설정했다. Actions 화면에서 수동 실행도 할 수 있다. 검증을 통과한 일정은 `catalog` 브랜치의 `snapshot.json`에 게시되고, Vercel 사이트는 `/catalog.json`을 통해 같은 데이터를 읽는다. 수집이 실패하면 직전 스냅샷을 계속 제공한다. 데이터 요청이 실패하거나 로컬에서 열면 사이트에 포함된 `events.js`를 표시한다.
+[GitHub Actions](https://github.com/Product-Discovery-Org/gachi-reading/actions/workflows/refresh-calendar.yml)가 매일 오전 9시 17분(한국 시간)에 수집을 시작하도록 설정했다. Actions 화면에서 수동 실행도 할 수 있다. 검증을 통과한 일정은 `catalog` 브랜치의 `snapshot.json`에 게시한다. Vercel은 같은 데이터를 읽어 첫 HTML에 일정 최대 9개를 렌더링한다. 수집이 실패하면 직전 스냅샷을 계속 제공한다. 데이터 요청이 실패하거나 로컬에서 열면 사이트에 포함된 `events.js`를 표시한다.
 
 로컬 수집에는 Python 3.10 이상과 curl이 필요하다. 인수 없이 실행하면 수집 결과와 검수 후보를 출력한다. `--write`는 검증된 결과를 `events.js`에 저장하고, `--json-output`은 게시용 JSON을 생성한다.
 
