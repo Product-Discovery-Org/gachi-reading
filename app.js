@@ -135,7 +135,7 @@ function isHttps(value) {
 
 async function loadLatest() {
   try {
-    const response = await fetch("./catalog.json", { signal: AbortSignal.timeout(8000) });
+    const response = await fetch("./catalog.json", { cache: "no-cache" });
     if (!response.ok) return;
     const latest = await response.json();
     const collectedAt = Date.parse(latest?.collectedAt);
