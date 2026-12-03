@@ -2,9 +2,8 @@ name: Refresh reading calendar
 
 on:
   schedule:
-    # UTC. 09:17 KST, with a 14:52 KST catch-up if no snapshot was published.
-    - cron: '17 0 * * *'
-    - cron: '52 5 * * *'
+    # UTC. 09:17, 12:17 and 15:17 KST. At most one scheduled publish per day.
+    - cron: '17 0,3,6 * * *'
   workflow_dispatch:
   pull_request:
     paths:
