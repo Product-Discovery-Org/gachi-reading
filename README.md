@@ -12,7 +12,7 @@ python3 -m http.server 8766 --bind 127.0.0.1
 
 ## 일정 갱신
 
-[GitHub Actions](https://github.com/Product-Discovery-Org/gachi-reading/actions/workflows/refresh-calendar.yml)가 매일 09:17과 14:52에 실행된다(한국 시간). 예약 실행은 그날 이미 게시된 파일이 있으면 건너뛴다. Actions 화면에서는 강제로 다시 수집할 수 있다. 검증을 통과한 일정은 `catalog` 브랜치의 `snapshot.json`에 게시한다. 해당 파일의 `refresh.event`·`refresh.runId`로 실행 유형과 GitHub 실행을 확인할 수 있다. Vercel은 같은 데이터를 읽어 첫 HTML에 일정 최대 9개를 렌더링한다.
+[GitHub Actions](https://github.com/Product-Discovery-Org/gachi-reading/actions/workflows/refresh-calendar.yml)에 매일 09:17 수집과 12:17·15:17 보완 수집을 설정했다(한국 시간). 예약 실행은 그날 이미 게시된 파일이 있으면 건너뛴다. Actions 화면에서는 강제로 다시 수집할 수 있다. 검증을 통과한 일정은 `catalog` 브랜치의 `snapshot.json`에 게시한다. 해당 파일의 `refresh.event`·`refresh.runId`로 실행 유형과 GitHub 실행을 확인할 수 있다. Vercel은 같은 데이터를 읽어 첫 HTML에 일정 최대 9개를 렌더링한다.
 
 독파민 수집 또는 전체 검증에 실패하면 직전 스냅샷을 계속 제공한다. 소모임의 한 그룹 수집에 실패하면 그 그룹의 직전 일정을 보존한다. 공고 검수용 출처의 오류는 Actions 요약에 기록한다. 데이터 요청이 실패하거나 로컬에서 열면 사이트에 포함된 `events.js`를 표시한다.
 
