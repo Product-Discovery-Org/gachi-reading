@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-02",
-  "collectedAt": "2026-12-02T21:02:57+09:00",
+  "updatedAt": "2026-12-03",
+  "collectedAt": "2026-12-03T15:35:17+09:00",
   "events": [
     {
       "id": "phonefree-20261023",
@@ -33,7 +33,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/86f468d9-ee74-4a17-bd6a-296482a4b9eb",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -49,7 +49,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/5c7ff3ca-8cbc-45a8-8ffe-1d9864e2af03",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -65,7 +65,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/39c9614b-dc1a-4052-aef9-1b6722cffd07",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -99,7 +99,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/2c6b30cc-3e38-4340-a4d1-8f52c5e2d907",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -156,6 +156,22 @@
       "method": "manual"
     },
     {
+      "id": "somoim-e8ecfc50-5ded-11ef-8866-0a1462fd69751-202612061800",
+      "title": "떡잎도서관 · 🍖코타츠 자유독서회🍖",
+      "organizer": "떡잎도서관",
+      "startsAt": "2026-12-06T18:00+09:00",
+      "region": "부산",
+      "district": "부산진구",
+      "venue": "낭만제작소",
+      "format": "discussion",
+      "note": "각자 책을 읽고 대화를 나눠요. 식사 비용과 참여 조건은 원문에서 확인해 주세요.",
+      "source": "소모임",
+      "sourceUrl": "https://www.somoim.co.kr/e8ecfc50-5ded-11ef-8866-0a1462fd69751",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
       "id": "dok-52b8f730-170f-4825-bccd-5fc76d0a7f01",
       "title": "독파민 미라클 모닝",
       "organizer": "독파민",
@@ -168,8 +184,26 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/52b8f730-170f-4825-bccd-5fc76d0a7f01",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
+    },
+    {
+      "id": "munto-714919",
+      "title": "북적북적 독서모임",
+      "organizer": "북적북적",
+      "startsAt": "2026-12-08T11:00+09:00",
+      "endsAt": "2026-12-08T12:30+09:00",
+      "region": "서울",
+      "district": "성동구",
+      "venue": "세인트 루크마리",
+      "format": "discussion",
+      "note": "각자 가져온 책을 50분 읽고 이후 감상을 나눠요. 모임 신청에는 호스트 승인이 필요해요.",
+      "priceKrw": 0,
+      "source": "문토",
+      "sourceUrl": "https://www.munto.kr/en/socialing?id=714919",
+      "registration": "open",
+      "checkedAt": "2026-12-03",
+      "method": "manual"
     },
     {
       "id": "quiet-tuesday-20261208",
@@ -179,14 +213,14 @@
       "endsAt": "2026-12-08T13:00+09:00",
       "region": "서울",
       "district": "용산구",
-      "venue": "장소는 원문 확인",
+      "venue": "피오르드",
       "format": "optional",
-      "note": "한국에 거주하는 외국인 대상이에요. 함께 책을 읽고 자유롭게 대화해요.",
+      "note": "각자 책을 읽거나 기록하는 시간 뒤 대화는 선택이에요. 한국 거주 외국인이 대상이고, 영어로 진행해요.",
       "priceKrw": null,
       "source": "Meetup",
       "sourceUrl": "https://www.meetup.com/ko-kr/taste-of-korea-in-seoul-fun-activities/events/mpddcvyjcqblb/",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "manual"
     },
     {
@@ -207,6 +241,22 @@
       "method": "manual"
     },
     {
+      "id": "somoim-7de488ac-f1e4-11ef-80c8-0aa321ac23bd1-202612081930",
+      "title": "각자 도생 책모임 · 12월 모임 3",
+      "organizer": "각자 도생 책모임",
+      "startsAt": "2026-12-08T19:30+09:00",
+      "region": "부산",
+      "district": "동래구",
+      "venue": "석사로 43-1 탱자나무",
+      "format": "discussion",
+      "note": "각자 책을 약 90분 읽고 책 소개와 감상을 나눠요. 커피값은 원문에서 확인해 주세요.",
+      "source": "소모임",
+      "sourceUrl": "https://www.somoim.co.kr/7de488ac-f1e4-11ef-80c8-0aa321ac23bd1",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
       "id": "dok-611eb3f7-1008-4eb8-bc18-f8260e02b62e",
       "title": "독파민 퇴근 후 독서",
       "organizer": "독파민",
@@ -219,7 +269,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/611eb3f7-1008-4eb8-bc18-f8260e02b62e",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -235,7 +285,23 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/7b923fa0-1d44-47f4-948c-8241ae5c7c58",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
+      "id": "somoim-7de488ac-f1e4-11ef-80c8-0aa321ac23bd1-202612101930",
+      "title": "각자 도생 책모임 · 12월 모임 4",
+      "organizer": "각자 도생 책모임",
+      "startsAt": "2026-12-10T19:30+09:00",
+      "region": "부산",
+      "district": "동래구",
+      "venue": "석사로 43-1 탱자나무",
+      "format": "discussion",
+      "note": "각자 책을 약 90분 읽고 책 소개와 감상을 나눠요. 커피값은 원문에서 확인해 주세요.",
+      "source": "소모임",
+      "sourceUrl": "https://www.somoim.co.kr/7de488ac-f1e4-11ef-80c8-0aa321ac23bd1",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -271,8 +337,26 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/3ba67c3f-b68a-4085-ab54-2289a5752d4b",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
+    },
+    {
+      "id": "munto-709074",
+      "title": "모나 자유도서 모임",
+      "organizer": "모나",
+      "startsAt": "2026-12-12T11:00+09:00",
+      "endsAt": "2026-12-12T13:00+09:00",
+      "region": "서울",
+      "district": "종로구",
+      "venue": "브릿지 파노라마",
+      "format": "discussion",
+      "note": "각자 책을 1시간 읽고, 책을 소개하고 질문을 나눠요. 모임 신청에는 호스트 승인이 필요해요.",
+      "priceKrw": 0,
+      "source": "문토",
+      "sourceUrl": "https://www.munto.kr/en/socialing?id=709074",
+      "registration": "open",
+      "checkedAt": "2026-12-03",
+      "method": "manual"
     },
     {
       "id": "chim-yes24-20261212",
@@ -295,6 +379,22 @@
       "backupUrl": "https://twiscan.com/ko/x/yes24_official/2125745404423901459"
     },
     {
+      "id": "somoim-e8ecfc50-5ded-11ef-8866-0a1462fd69751-202612131800",
+      "title": "떡잎도서관 · 🍲코타츠 자유독서회🍲",
+      "organizer": "떡잎도서관",
+      "startsAt": "2026-12-13T18:00+09:00",
+      "region": "부산",
+      "district": "부산진구",
+      "venue": "낭만제작소",
+      "format": "discussion",
+      "note": "각자 책을 읽고 대화를 나눠요. 식사 비용과 참여 조건은 원문에서 확인해 주세요.",
+      "source": "소모임",
+      "sourceUrl": "https://www.somoim.co.kr/e8ecfc50-5ded-11ef-8866-0a1462fd69751",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
       "id": "dok-43fcc623-2ccc-4772-ae30-996a110134f5",
       "title": "독파민 미라클 모닝",
       "organizer": "독파민",
@@ -307,7 +407,23 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/43fcc623-2ccc-4772-ae30-996a110134f5",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
+      "id": "somoim-7de488ac-f1e4-11ef-80c8-0aa321ac23bd1-202612151930",
+      "title": "각자 도생 책모임 · 12월 모임 5",
+      "organizer": "각자 도생 책모임",
+      "startsAt": "2026-12-15T19:30+09:00",
+      "region": "부산",
+      "district": "동래구",
+      "venue": "석사로 43-1 탱자나무",
+      "format": "discussion",
+      "note": "각자 책을 약 90분 읽고 책 소개와 감상을 나눠요. 커피값은 원문에서 확인해 주세요.",
+      "source": "소모임",
+      "sourceUrl": "https://www.somoim.co.kr/7de488ac-f1e4-11ef-80c8-0aa321ac23bd1",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -323,7 +439,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/85027aab-75ad-49a5-b0dd-52868c1d9464",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -339,7 +455,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/80d3e5f6-8501-4550-9901-22bbfe1d52f5",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -355,7 +471,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/22200f32-2233-4e7d-99e9-41f121cb7340",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -371,7 +487,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/5badda05-ed0d-4d2b-a607-580f0a437f57",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -387,7 +503,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/a90473cc-e237-4776-aa54-d32f8c0b978f",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -403,7 +519,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/39674eac-00b7-4dca-9e89-21f98136fad7",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -419,7 +535,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/df0f88b8-8b15-4d1c-a3fb-80c66908fd79",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -435,7 +551,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/4febdd38-7518-45d3-b3e3-ab45aa5a589c",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -451,7 +567,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/4a148937-d1b9-4c52-a7ab-528a774c50e0",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -467,7 +583,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/b04151ad-f957-43d0-8c0b-4b857aa68d14",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -483,7 +599,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/b95a2d32-8a55-4869-a848-a54a39092778",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -499,7 +615,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/c5036746-8eea-4cbe-9522-97bb0e8f1e6c",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -515,7 +631,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/2c464fa2-0029-4651-8b20-0614deab459e",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -531,7 +647,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/cbacc280-7a51-4c2b-a1af-f14ffd5c18c1",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -547,7 +663,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/6e775d93-84ab-4883-a988-510db86d4617",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -563,7 +679,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/e181f196-4acb-4738-a1c8-54238ee59bab",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -579,7 +695,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/628992e3-c186-442f-b3dc-5e17c14930c5",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -595,7 +711,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/62f00417-efe5-4911-8f47-d1b523499566",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -611,7 +727,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/136c00d7-e889-4ef1-aa20-8ebe1c9916fd",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -627,7 +743,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/2a1c0d10-6d40-495d-8fe9-a0bddd51ea6d",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -643,7 +759,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/501671fc-d1e5-47e7-9e3e-9051840c2921",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -659,7 +775,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/0660f599-4bf2-4688-9593-2f0a26f78e5e",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -675,7 +791,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/9e2df5f0-296d-4fe0-8969-d4ac7f1594c2",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -691,7 +807,7 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/91cde2f3-a860-4774-97a8-37fbb13eb27a",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     },
     {
@@ -707,8 +823,29 @@
       "source": "독파민",
       "sourceUrl": "https://www.dokpamine.co.kr/meetings/5a0446fb-9fe6-4ca2-ab94-8a1a01a2ced0",
       "registration": "unknown",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
+      "method": "automatic"
+    },
+    {
+      "id": "dok-4ed5c17d-df7e-46f7-856c-8bddc2091e2e",
+      "title": "독파민 미라클 모닝",
+      "organizer": "독파민",
+      "startsAt": "2027-01-28T07:30+09:00",
+      "region": "서울",
+      "district": "금천구",
+      "venue": "더 카페",
+      "format": "discussion",
+      "note": "각자 가져온 책을 1시간 함께 읽고 짧게 소개해요.",
+      "source": "독파민",
+      "sourceUrl": "https://www.dokpamine.co.kr/meetings/4ed5c17d-df7e-46f7-856c-8bddc2091e2e",
+      "registration": "unknown",
+      "checkedAt": "2026-12-03",
       "method": "automatic"
     }
-  ]
+  ],
+  "refresh": {
+    "event": "workflow_dispatch",
+    "runId": "47051109963",
+    "attempt": "1"
+  }
 }
