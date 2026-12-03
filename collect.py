@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.robotparser import RobotFileParser
 
 
@@ -19,15 +19,30 @@ ASSIGNMENT = "globalThis.READING_CALENDAR = "
 USER_AGENT = "ReadingCalendar/0.1"
 DOK = "https://www.dokpamine.co.kr"
 READ365 = "https://read365.kr"
+SEOUL_CULTURE = "https://culture.seoul.go.kr"
+SEOUL_RESERVATION = "https://yeyak.seoul.go.kr"
+SOMOIM = "https://www.somoim.co.kr"
 BOOKISH = re.compile(r"침묵\s*독서|폰\s*[-–]?\s*프리\s*북클럽|리딩\s*파티|모각책|각자.{0,20}(?:책을|책 한 권).{0,20}읽")
+REVIEW_TITLE = re.compile(BOOKISH.pattern + r"|자유\s*독서|독서\s*(?:동아리|모임)|북\s*클럽")
 DOK_CARD = re.compile(r"/meetings/[0-9a-f-]{36}")
 DOK_TIME = re.compile(r"(\d{2})\.(\d{2})\s+\([월화수목금토일]\)\s+(\d{2}):(\d{2})")
 VENUES = {"더 카페": "금천구", "유희제과": "금천구"}
 FORMATS = {"silent", "optional", "discussion", "unknown"}
 REGISTRATION = {"unknown", "open", "closed", "cancelled"}
+SOMOIM_DATE = re.compile(r"(\d{1,2})/(\d{1,2})\(([월화수목금토일])\) (오전|오후) (\d{1,2}):(\d{2})")
+# These groups publish regular events with a consistent reading format. Mixed-format
+# groups are admitted only when an individual card identifies the reading session.
+SOMOIM_GROUPS = (
+    ("7de488ac-f1e4-11ef-80c8-0aa321ac23bd1", "각자 도생 책모임", "부산", "동래구",
+     re.compile(r"\d{1,2}월 모임(?: \d+)?"),
+     "각자 책을 약 90분 읽고 책 소개와 감상을 나눠요. 커피값은 원문에서 확인해 주세요."),
+    ("e8ecfc50-5ded-11ef-8866-0a1462fd69751", "떡잎도서관", "부산", "부산진구",
+     re.compile(r".*자유\s*독서.*"),
+     "각자 책을 읽고 대화를 나눠요. 식사 비용과 참여 조건은 원문에서 확인해 주세요."),
+)
 
 
-def fetch(url):
+def fetch(url, *, errors="strict"):
     # curl uses the operating system trust store on macOS. No redirects are followed.
     result = subprocess.run(
         ["curl", "--silent", "--show-error", "--fail", "--proto", "=https",
@@ -35,20 +50,35 @@ def fetch(url):
          "--user-agent", USER_AGENT, url],
         capture_output=True, check=True,
     )
-    return result.stdout.decode("utf-8")
+    return result.stdout.decode("utf-8", errors=errors)
+
+
+def robots_rules(text):
+    # RobotFileParser versions used by the runners pick the first matching rule.
+    # Put more specific paths first, as RFC 9309 requires.
+    lines = [line.split("#", 1)[0].strip() for line in text.splitlines()
+             if not line.lstrip().startswith("#")]
+    cleaned = "\n".join(lines)
+    return re.sub(
+        r"(?im)(?:^(?:allow|disallow)\s*:[^\n]*(?:\n|$))+",
+        lambda block: "\n".join(sorted(block[0].splitlines(), key=lambda rule: (
+            -len(rule.partition(":")[2].strip()), not rule.lower().startswith("allow"),
+        ))) + ("\n" if block[0].endswith("\n") else ""),
+        cleaned,
+    ).splitlines()
 
 
 def public_fetch(url, policies):
     parsed = urlsplit(url)
     origin = f"https://{parsed.netloc}"
-    if parsed.scheme != "https" or origin not in {DOK, READ365}:
+    if parsed.scheme != "https" or origin not in {DOK, READ365, SEOUL_CULTURE, SEOUL_RESERVATION, SOMOIM}:
         raise ValueError("허용 목록에 없는 자동 수집 주소")
     if origin not in policies:
         policy = RobotFileParser(origin + "/robots.txt")
-        rules = fetch(policy.url)
+        rules = fetch(policy.url, errors="replace")
         if not re.search(r"^User-agent\s*:", rules, re.IGNORECASE | re.MULTILINE):
             raise ValueError("robots.txt를 읽을 수 없음")
-        policy.parse(rules.splitlines())
+        policy.parse(robots_rules(rules))
         policies[origin] = policy
     if not policies[origin].can_fetch(USER_AGENT, url):
         raise ValueError("robots.txt에서 허용하지 않는 주소")
@@ -110,6 +140,134 @@ class ReadingEvents(HTMLParser):
         if tag == "button" and "mb_w_card" in attrs.get("class", "").split():
             self.rows.append(attrs)
 
+
+class SeoulListings(HTMLParser):
+    def __init__(self, origin):
+        super().__init__()
+        self.origin = origin
+        self.links = {}
+        self.found_results = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if (tag == "input" and attrs.get("name") == "sch_text"
+                and attrs.get("value") == "독서"):
+            self.found_results = True
+        if tag != "a" or not attrs.get("title"):
+            return
+        if self.origin == SEOUL_CULTURE:
+            parsed = urlsplit(attrs.get("href", ""))
+            ids = parse_qs(parsed.query).get("cultcode", [])
+            if (parsed.netloc or parsed.scheme
+                    or parsed.path != "/culture/culture/cultureEvent/view.do"
+                    or len(ids) != 1 or not ids[0].isdigit()):
+                return
+            path = parsed.path + "?" + urlencode({"cultcode": ids[0], "menuNo": "200009"})
+        else:
+            match = re.fullmatch(r"fnDetailPage\('([A-Z]\d{18})'\);\s*return false;",
+                                 attrs.get("onclick", ""))
+            if not match:
+                return
+            path = "/web/reservation/selectReservView.do?rsv_svc_id=" + match[1]
+        self.links[self.origin + path] = attrs["title"].strip()
+
+
+def seoul_candidates(html, origin):
+    parser = SeoulListings(origin)
+    parser.feed(html)
+    if origin == SEOUL_CULTURE and not parser.links:
+        raise ValueError("서울문화포털 목록에서 행사 링크를 확인할 수 없음")
+    if origin == SEOUL_RESERVATION and not parser.found_results:
+        raise ValueError("서울시 예약 검색 결과에서 요청한 검색어를 확인할 수 없음")
+    return len(parser.links), [
+        {"title": title, "sourceUrl": link}
+        for link, title in parser.links.items() if REVIEW_TITLE.search(title)
+    ]
+
+
+class SomoimSchedule(HTMLParser):
+    """Read only the published meeting cards, excluding members and board posts."""
+
+    def __init__(self):
+        super().__init__()
+        self.expected = None
+        self.in_schedule = False
+        self.capture = None
+        self.cards = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h2" or self.in_schedule and (
+                tag == "h3" or tag == "p" and self.cards and len(self.cards[-1]) < 3):
+            self.capture = (tag, [])
+
+    def handle_data(self, data):
+        if self.capture:
+            self.capture[1].append(data)
+
+    def handle_endtag(self, tag):
+        if not self.capture or tag != self.capture[0]:
+            return
+        text = " ".join("".join(self.capture[1]).split())
+        self.capture = None
+        if tag == "h2":
+            count = re.fullmatch(r"정모 일정\s*(\d+)", text)
+            self.in_schedule = count is not None
+            if count:
+                self.expected = int(count[1])
+        elif tag == "h3":
+            self.cards.append([text])
+        else:
+            self.cards[-1].append(text)
+
+
+def somoim_start(label, today):
+    match = SOMOIM_DATE.fullmatch(label)
+    if not match:
+        return None  # Relative labels can be stale in cached pages.
+    month, day, weekday, half, hour, minute = match.groups()
+    for year in (today.year, today.year + 1):
+        try:
+            start = datetime(year, int(month), int(day), int(hour) % 12
+                             + (12 if half == "오후" else 0), int(minute), tzinfo=KST)
+        except ValueError:
+            continue
+        if (1 <= int(hour) <= 12 and 0 <= (start.date() - today).days <= 62
+                and "월화수목금토일"[start.weekday()] == weekday):
+            return start
+    return None
+
+
+def collect_somoim(html, group, today):
+    group_id, organizer, region, district, title_rule, note = group
+    parser = SomoimSchedule()
+    parser.feed(html)
+    if parser.expected is None or parser.expected != len(parser.cards):
+        raise ValueError("소모임의 공개 정모 카드 구조가 바뀜")
+    events = []
+    for card in parser.cards:
+        if len(card) != 3 or not card[2]:
+            raise ValueError("소모임 정모 카드에서 장소를 확인할 수 없음")
+        title, label, venue = card
+        start = somoim_start(label, today)
+        if not title_rule.fullmatch(title) or not start:
+            continue
+        events.append({
+            "id": f"somoim-{group_id}-{start:%Y%m%d%H%M}",
+            "title": f"{organizer} · {title}",
+            "organizer": organizer,
+            "startsAt": start.isoformat(timespec="minutes"),
+            "region": region,
+            "district": district,
+            "venue": venue.removeprefix(f"{region} {district} "),
+            "format": "discussion",
+            "note": note,
+            "source": "소모임",
+            "sourceUrl": f"{SOMOIM}/{group_id}",
+            "registration": "unknown",
+            "checkedAt": today.isoformat(),
+            "method": "automatic",
+        })
+    return events
 
 def collect_dok(html, month, checked):
     parser = DokCalendar()
@@ -229,7 +387,7 @@ def write_snapshot(path, snapshot, javascript=False):
             temp.unlink(missing_ok=True)
 
 
-def run(today, write, json_output):
+def run(today, write, json_output, previous=None):
     policies = {}
     curated = json.loads((ROOT / "curated.json").read_text(encoding="utf-8"))
     month = today.replace(day=1)
@@ -241,7 +399,34 @@ def run(today, write, json_output):
         automatic.extend(collect_dok(public_fetch(url, policies), target, checked))
     if not automatic:
         raise ValueError("독파민 두 달 일정이 모두 비어 있음. 기존 카탈로그를 보존합니다.")
-    scanned, candidates = read365_candidates(public_fetch(READ365 + "/", policies), today)
+    group_reports = {}
+    for group in SOMOIM_GROUPS:
+        group_id, name, *_ = group
+        try:
+            group_events = collect_somoim(public_fetch(f"{SOMOIM}/{group_id}", policies), group, today)
+            group_reports[name] = {"collected": len(group_events)}
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            group_events = [
+                event for event in (previous or {}).get("events", [])
+                if event["id"].startswith(f"somoim-{group_id}-")
+            ]
+            group_reports[name] = {"error": str(error), "retained": len(group_events)}
+        automatic.extend(group_events)
+    reviews = {}
+    review_sources = (
+        ("책 읽는 대한민국", READ365 + "/", lambda html: read365_candidates(html, today)),
+        ("서울문화포털", SEOUL_CULTURE + "/culture/culture/cultureEvent/list.do?menuNo=200009",
+         lambda html: seoul_candidates(html, SEOUL_CULTURE)),
+        ("서울시 공공서비스예약", SEOUL_RESERVATION + "/web/search/selectPageListTotalSearch.do?"
+         + urlencode({"h_search1": "독서"}), lambda html: seoul_candidates(html, SEOUL_RESERVATION)),
+    )
+    for name, url, parse in review_sources:
+        try:
+            scanned, candidates = parse(public_fetch(url, policies))
+            reviews[name] = {"scanned": scanned, "candidates": candidates}
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            # Discovery-only sources cannot invalidate already verified event data.
+            reviews[name] = {"error": str(error)}
     events = merge(curated, automatic, today)
     snapshot = {
         "updatedAt": checked,
@@ -258,8 +443,8 @@ def run(today, write, json_output):
         "published": len(events),
         "automatic": sum(event["method"] == "automatic" for event in events),
         "manual": sum(event["method"] == "manual" for event in events),
-        "read365Scanned": scanned,
-        "reviewCandidates": candidates,
+        "somoim": group_reports,
+        "reviewSources": reviews,
     }
 
 
@@ -268,9 +453,11 @@ def main():
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--write", action="store_true", help="검증된 결과로 events.js를 교체")
     output.add_argument("--json-output", type=Path, help="검증된 결과를 JSON으로 저장")
+    parser.add_argument("--previous", type=Path, help="일부 출처 장애 시 보존할 직전 게시 스냅샷")
     args = parser.parse_args()
     try:
-        report = run(datetime.now(KST).date(), args.write, args.json_output)
+        previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else None
+        report = run(datetime.now(KST).date(), args.write, args.json_output, previous)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"수집 실패. 기존 일정을 보존했습니다. {error}", file=sys.stderr)
         return 1
