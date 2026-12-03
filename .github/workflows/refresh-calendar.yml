@@ -2,17 +2,35 @@ name: Refresh reading calendar
 
 on:
   schedule:
-    - cron: '17 9 * * *'
-      timezone: Asia/Seoul
+    # UTC. 09:17 KST, with a 14:52 KST catch-up if no snapshot was published.
+    - cron: '17 0 * * *'
+    - cron: '52 5 * * *'
   workflow_dispatch:
-
-concurrency:
-  group: refresh-reading-calendar
-  cancel-in-progress: false
+  pull_request:
+    paths:
+      - '.github/workflows/refresh-calendar.yml'
+      - 'collect.py'
+      - 'curated.json'
+      - 'test/test_collect.py'
 
 jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s test
+
   refresh:
     if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: refresh-reading-calendar
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -23,9 +41,28 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Collect and validate schedules
+      - name: Check the last published date
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -B collect.py --json-output "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/report.json"
+          gh api "repos/$GITHUB_REPOSITORY/contents/snapshot.json?ref=catalog" \
+            -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/previous.json"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             [[ "$(jq -er '.updatedAt' "$RUNNER_TEMP/previous.json")" == "$(TZ=Asia/Seoul date +%F)" ]]; then
+            echo 'skip=true' >> "$GITHUB_OUTPUT"
+            echo '오늘 발행된 스냅샷이 있어 수집을 건너뜁니다.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Collect and validate schedules
+        if: steps.freshness.outputs.skip != 'true'
+        run: |
+          python3 -B collect.py --previous "$RUNNER_TEMP/previous.json" \
+            --json-output "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/report.json"
+          jq --arg event "$GITHUB_EVENT_NAME" --arg runId "$GITHUB_RUN_ID" \
+            --arg attempt "$GITHUB_RUN_ATTEMPT" \
+            '. + {refresh: {event: $event, runId: $runId, attempt: $attempt}}' \
+            "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/published.json"
           {
             echo '### 수집 결과'
             echo '```json'
@@ -34,15 +71,17 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check out published schedule
+        if: steps.freshness.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: catalog
           path: .catalog-branch
 
       - name: Publish validated schedule
+        if: steps.freshness.outputs.skip != 'true'
         working-directory: .catalog-branch
         run: |
-          cp "$RUNNER_TEMP/snapshot.json" snapshot.json
+          cp "$RUNNER_TEMP/published.json" snapshot.json
           git add snapshot.json
           if git diff --cached --quiet; then
             exit 0

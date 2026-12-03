@@ -102,6 +102,7 @@ h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); letter-spacing: -0.05em; line-height
 .event-note { margin-bottom: 16px; font-size: 0.935rem; color: #455140; }
 .card-foot { border-top: 1px solid var(--line); padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .card-meta { color: var(--muted); font-size: 0.82rem; }
+.source-checked { display: block; font-size: .75rem; margin-top: 3px; }
 .card-meta span + span:not(:empty)::before { content: " · "; }
 .status[data-state="open"] { color: #315d38; }
 .source-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 9px; }

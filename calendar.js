@@ -105,6 +105,9 @@
     const host = [...new Set([event.organizer, event.source])].join(" · ");
     const [state, status] = eventStatus(event, now);
     const price = event.priceKrw === 0 ? "무료" : event.priceKrw == null ? "" : won.format(event.priceKrw) + "원";
+    const checked = /^\d{4}-\d{2}-\d{2}$/.test(event.checkedAt)
+      ? `<small class="source-checked">원문 확인 <time datetime="${e(event.checkedAt)}">${event.checkedAt.slice(5).replace("-", "/")}</time></small>`
+      : "";
     const backup = safeUrl(event.backupUrl);
     return `<article class="card" id="event-${e(event.id)}">
       <div class="card-head">
@@ -119,7 +122,7 @@
         <h3>${e(event.title)}</h3><p class="host">${e(host)}</p><p class="event-note">${e(event.note)}</p>
       </div>
       <div class="card-foot">
-        <div class="card-meta"><span class="status" data-state="${state}" title="${e(event.checkedAt)} 확인">${status}</span><span class="price">${price}</span></div>
+        <div class="card-meta"><span class="status" data-state="${state}">${status}</span><span class="price">${price}</span>${checked}</div>
         <div class="source-actions">
           ${backup ? `<a class="backup" href="${e(backup)}" target="_blank" rel="noopener noreferrer" aria-label="${e(event.title)} 공지 사본 보기 — 새 탭">공지 사본</a>` : ""}
           <a class="source-button" href="${e(safeUrl(event.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="${e(event.title)} 원문 보기 — 새 탭">원문 보기</a>
